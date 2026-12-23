@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fact_product_stock
+    description: "Остатки товаров на складах"
+    columns:
+      - name: stock_id
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: warehouse_id
+        tests: [not_null]
+
+  - name: fact_stock_movements
+    description: "Движения товаров"
+    columns:
+      - name: movement_id
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: warehouse_id
+        tests: [not_null]
+
+  - name: fact_purchases
+    description: "Закупки"
+    columns:
+      - name: purchase_id
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: supplier_id
+        tests: [not_null]

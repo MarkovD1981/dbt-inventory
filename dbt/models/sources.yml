@@ -1,0 +1,57 @@
+version: 2
+
+sources:
+  - name: raw_inventory
+    description: "Сырые данные склада из WMS/1С"
+    database: "{{ env_var('DWH_DB', 'dwh') }}"
+    schema: raw
+    tables:
+      - name: products
+        description: "Товары (стройматериалы)"
+        columns:
+          - name: product_id
+            tests: [unique, not_null]
+      - name: warehouses
+        description: "Склады"
+        columns:
+          - name: warehouse_id
+            tests: [unique, not_null]
+      - name: stock
+        description: "Остатки на складах"
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: stock_id
+            tests: [unique, not_null]
+          - name: product_id
+            tests: [not_null]
+          - name: warehouse_id
+            tests: [not_null]
+      - name: stock_movements
+        description: "Движения товаров (приход/расход)"
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: movement_id
+            tests: [unique, not_null]
+          - name: product_id
+            tests: [not_null]
+          - name: warehouse_id
+            tests: [not_null]
+      - name: purchases
+        description: "Закупки у поставщиков"
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: purchase_id
+            tests: [unique, not_null]
+          - name: product_id
+            tests: [not_null]
+          - name: supplier_id
+            tests: [not_null]

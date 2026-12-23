@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: "Очищенные товары"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: unit_id
+        tests: [not_null]
+
+  - name: stg_warehouses
+    description: "Очищенные склады"
+    columns:
+      - name: warehouse_id
+        tests: [unique, not_null]
+
+  - name: stg_stock
+    description: "Очищенные остатки"
+    columns:
+      - name: stock_id
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: warehouse_id
+        tests: [not_null]
+
+  - name: stg_stock_movements
+    description: "Очищенные движения"
+    columns:
+      - name: movement_id
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: movement_type
+        tests:
+          - accepted_values:
+              values: ['in', 'out', 'transfer', 'writeoff', 'return']
+
+  - name: stg_purchases
+    description: "Очищенные закупки"
+    columns:
+      - name: purchase_id
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: supplier_id
+        tests: [not_null]

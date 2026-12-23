@@ -1,0 +1,33 @@
+dbt_inventory:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DWH_HOST', 'localhost') }}"
+      port: "{{ env_var('DWH_PORT', '5440') | int }}"
+      user: "dbt_inventory"
+      password: "{{ env_var('DBT_INVENTORY_PASSWORD') }}"
+      dbname: "{{ env_var('DWH_DB', 'dwh') }}"
+      schema: "dbt_inventory"
+      threads: 4
+      keepalives_idle: 0
+
+    ci:
+      type: postgres
+      host: "{{ env_var('DWH_HOST', 'localhost') }}"
+      port: "{{ env_var('DWH_PORT', '5432') | int }}"
+      user: "dbt_inventory"
+      password: "{{ env_var('DBT_INVENTORY_PASSWORD') }}"
+      dbname: "{{ env_var('DWH_DB', 'dwh_ci') }}"
+      schema: "dbt_inventory_ci"
+      threads: 2
+
+    prod:
+      type: postgres
+      host: "{{ env_var('DWH_HOST') }}"
+      port: "{{ env_var('DWH_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_INVENTORY_USER', 'dbt_inventory') }}"
+      password: "{{ env_var('DBT_INVENTORY_PASSWORD') }}"
+      dbname: "{{ env_var('DWH_DB', 'dwh') }}"
+      schema: "dbt_inventory"
+      threads: 8

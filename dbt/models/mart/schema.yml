@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: mart_inventory_stock
+    description: "Витрина остатков товаров"
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: warehouse_id
+        tests: [not_null]
+
+  - name: mart_inventory_turnover
+    description: "Витрина оборачиваемости запасов"
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: warehouse_id
+        tests: [not_null]
+
+  - name: mart_inventory_out_of_stock
+    description: "Витрина товаров вне наличия"
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: warehouse_id
+        tests: [not_null]
