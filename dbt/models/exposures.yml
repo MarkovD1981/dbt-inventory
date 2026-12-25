@@ -1,0 +1,13 @@
+version: 2
+
+exposures:
+  - name: inventory_stock_dashboard
+    type: dashboard
+    maturity: high
+    description: "Дашборд остатков на складах"
+    depends_on:
+      - ref('mart_inventory_stock')
+    owner:
+      name: "SCM Team"
+      email: "scm@example.com"
+    url: "http://localhost:3000/dashboard/inventory-stock"
